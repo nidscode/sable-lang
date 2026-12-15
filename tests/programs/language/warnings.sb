@@ -1,0 +1,9 @@
+fn main() {
+    let unused = 1;          // warning: unused variable 'unused'
+    let _ignored = 2;
+    var n = 0;
+    n + 1;                   // warning: expression result is unused
+    for i in 0..2 { }        // warning: unused variable 'i'
+    return;
+    print(n);                // warning: unreachable code
+}

@@ -1,0 +1,32 @@
+{
+  "name": "sable-lang",
+  "version": "0.1.0",
+  "description": "Sable: a statically typed scripting language with a bytecode compiler and a garbage-collected virtual machine",
+  "type": "module",
+  "bin": {
+    "sable": "bin/sable.mjs"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "sable": "node src/cli.ts",
+    "test": "node --test \"tests/**/*.test.ts\"",
+    "typecheck": "tsc -p .",
+    "check": "npm run typecheck && npm test",
+    "bench": "node bench/run.ts"
+  },
+  "keywords": [
+    "compiler",
+    "virtual-machine",
+    "bytecode",
+    "garbage-collector",
+    "programming-language",
+    "type-checker"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2"
+  }
+}

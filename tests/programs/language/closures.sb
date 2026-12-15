@@ -1,0 +1,70 @@
+fn makeCounter() -> fn() -> int {
+    var count = 0;
+    return fn() -> int {
+        count += 1;
+        return count;
+    };
+}
+
+// Two closures sharing one captured variable.
+fn makeAccount(start: int) -> [fn(int) -> int] {
+    var balance = start;
+    let deposit = fn(n: int) -> int { balance += n; return balance; };
+    let withdraw = fn(n: int) -> int { balance -= n; return balance; };
+    return [deposit, withdraw];
+}
+
+// Upvalues of upvalues.
+fn adder(x: int) -> fn(int) -> fn(int) -> int {
+    return fn(y: int) -> fn(int) -> int {
+        return fn(z: int) -> int { return x + y + z; };
+    };
+}
+
+fn main() {
+    let a = makeCounter();
+    let b = makeCounter();
+    print(a(), a(), a());   // expect: 1 2 3
+    print(b());             // expect: 1
+
+    let ops = makeAccount(100);
+    print(ops[0](50));      // expect: 150
+    print(ops[1](30));      // expect: 120
+    print(ops[0](0));       // expect: 120
+
+    print(adder(1)(2)(3));  // expect: 6
+
+    // Each iteration gets a fresh loop variable.
+    var fns: [fn() -> int] = [];
+    for i in 0..3 {
+        push(fns, fn() -> int { return i * 10; });
+    }
+    for f in fns { print(f()); }
+    // expect: 0
+    // expect: 10
+    // expect: 20
+
+    var shared = 1;
+    let double = fn() { shared *= 2; };
+    double();
+    double();
+    print(shared);          // expect: 4
+
+    // Nested named functions can recurse.
+    fn fact(n: int) -> int {
+        if n <= 1 { return 1; }
+        return n * fact(n - 1);
+    }
+    print(fact(10));        // expect: 3628800
+
+    // A captured variable inside a loop body that exits through break/continue.
+    var saved: [fn() -> int] = [];
+    for i in 0..10 {
+        let sq = i * i;
+        if i % 2 == 0 { push(saved, fn() -> int { return sq; }); continue; }
+        if i > 6 { break; }
+    }
+    var parts: [string] = [];
+    for f in saved { push(parts, str(f())); }
+    print(join(parts, ","));  // expect: 0,4,16,36
+}

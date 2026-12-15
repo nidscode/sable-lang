@@ -1,0 +1,11 @@
+fn main() {
+    let x = ;                 // error: expected an expression, found ';'
+    let y = 5                 // error: expected ';'
+    print(y);
+    let z = (1 + 2;           // error: expected ')'
+    1 + 2 = 3;                // error: invalid assignment target
+}
+print("top level");           // error: expected 'fn', 'struct', 'let' or 'var' at top level
+fn broken( {                  // error: expected a name for a parameter
+}
+fn ok() { print(1); }

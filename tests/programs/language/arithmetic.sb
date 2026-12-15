@@ -1,0 +1,25 @@
+// Integer arithmetic is 32-bit two's complement; floats are IEEE doubles.
+fn main() {
+    print(1 + 2 * 3);              // expect: 7
+    print((1 + 2) * 3);            // expect: 9
+    print(7 / 2);                  // expect: 3
+    print(-7 / 2);                 // expect: -3
+    print(7 % 3);                  // expect: 1
+    print(-7 % 3);                 // expect: -1
+    print(7.0 / 2.0);              // expect: 3.5
+    print(1.5 * 2.0);              // expect: 3.0
+    print(2147483647 + 1);         // expect: -2147483648
+    print(65536 * 65536);          // expect: 0
+    print(float(7) / 2.0);         // expect: 3.5
+    print(int(3.99), int(-3.99));  // expect: 3 -3
+    print(sqrt(16.0));             // expect: 4.0
+    print(floor(2.7), ceil(2.1), round(2.5)); // expect: 2 3 3
+    print(abs(-5), abs(-2.5));     // expect: 5 2.5
+    print(min(3, 9), max(3.0, 9.5)); // expect: 3 9.5
+    print(pow(2.0, 10.0));         // expect: 1024.0
+    print(0.1 + 0.2);              // expect: 0.30000000000000004
+    print(1.0 / 0.0, -1.0 / 0.0);  // expect: inf -inf
+    print(1e3, 2.5e-3);            // expect: 1000.0 0.0025
+    print(1_000_000);              // expect: 1000000
+    print(10 - 2 - 3, 100 / 10 / 5); // expect: 5 2
+}

@@ -1,0 +1,4 @@
+fn main() {
+    let s = "abc";
+    print(substr(s, 1, 5));   // runtime error: out of bounds for a string of length 3
+}

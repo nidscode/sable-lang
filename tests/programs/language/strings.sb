@@ -1,0 +1,28 @@
+fn reverse(s: string) -> string {
+    var out = "";
+    for c in s { out = c + out; }
+    return out;
+}
+
+fn main() {
+    let s = "Sable";
+    print(len(s), s[0], s[4]);         // expect: 5 S e
+    print(s + " " + "lang");           // expect: Sable lang
+    print(reverse(s));                 // expect: elbaS
+    print(substr(s, 1, 3));            // expect: ab
+    print(ord("A"), chr(97));          // expect: 65 a
+    print("apple" < "banana", "b" > "a", "x" == "x"); // expect: true true true
+    print(len("a\tb\n"));              // expect: 4
+    print("say \"hi\"");               // expect: say "hi"
+    print("\u{48}\u{49}");             // expect: HI
+    print(str(42) + "!", str(2.5), str(true)); // expect: 42! 2.5 true
+    print(int("123") + 1, float("2.5") * 2.0); // expect: 124 5.0
+    print(int(" -7 "), float("1e2"));  // expect: -7 100.0
+    print(str([1, 2]), str(["a"]));    // expect: [1, 2] ["a"]
+    var count = 0;
+    for c in "mississippi" {
+        if c == "s" { count += 1; }
+    }
+    print(count);                      // expect: 4
+    print(split("a,b,,c", ","));       // expect: ["a", "b", "", "c"]
+}

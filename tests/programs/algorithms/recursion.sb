@@ -1,0 +1,37 @@
+fn fib(n: int) -> int {
+    if n < 2 { return n; }
+    return fib(n - 1) + fib(n - 2);
+}
+
+// Mutual recursion works because top-level functions are hoisted.
+fn isEven(n: int) -> bool {
+    if n == 0 { return true; }
+    return isOdd(n - 1);
+}
+fn isOdd(n: int) -> bool {
+    if n == 0 { return false; }
+    return isEven(n - 1);
+}
+
+fn ackermann(m: int, n: int) -> int {
+    if m == 0 { return n + 1; }
+    if n == 0 { return ackermann(m - 1, 1); }
+    return ackermann(m - 1, ackermann(m, n - 1));
+}
+
+fn hanoi(n: int, from: string, to: string, via: string, moves: [string]) {
+    if n == 0 { return; }
+    hanoi(n - 1, from, via, to, moves);
+    push(moves, from + to);
+    hanoi(n - 1, via, to, from, moves);
+}
+
+fn main() {
+    print(fib(20));                      // expect: 6765
+    print(isEven(10), isOdd(7), isEven(3)); // expect: true true false
+    print(ackermann(2, 3));              // expect: 9
+    let moves: [string] = [];
+    hanoi(3, "A", "C", "B", moves);
+    print(len(moves), join(moves, " ")); // expect: 7 AC AB CB AC BA BC AC
+    print(isEven(5000));                 // expect: true
+}

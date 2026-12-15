@@ -1,0 +1,5 @@
+fn main() {
+    let xs = [1, 2, 3];
+    print(xs[2]);             // expect: 3
+    print(xs[3]);             // runtime error: array index 3 out of bounds (length 3)
+}

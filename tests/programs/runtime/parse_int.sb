@@ -1,0 +1,4 @@
+fn main() {
+    print(int("42"));         // expect: 42
+    print(int("4x2"));        // runtime error: cannot parse "4x2" as int
+}

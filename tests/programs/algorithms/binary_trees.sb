@@ -1,0 +1,23 @@
+// Allocation-heavy workload: short-lived trees become garbage while a long-lived one survives.
+struct Tree { kids: [Tree] }
+
+fn build(depth: int) -> Tree {
+    if depth == 0 { return Tree { kids: [] }; }
+    return Tree { kids: [build(depth - 1), build(depth - 1)] };
+}
+
+fn count(t: Tree) -> int {
+    var n = 1;
+    for k in t.kids { n += count(k); }
+    return n;
+}
+
+fn main() {
+    let longLived = build(7);
+    var total = 0;
+    for _ in 0..20 {
+        let tmp = build(6);
+        total += count(tmp);
+    }
+    print(count(longLived), total);    // expect: 255 2540
+}

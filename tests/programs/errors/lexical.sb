@@ -1,0 +1,6 @@
+fn main() {
+    let a = 3 & 4;            // error: did you mean '&&'?
+    let b = "unterminated;    // error: unterminated string literal
+    let c = 99999999999;      // error: integer literal is too large
+    let d = "\q";             // error: unknown escape sequence
+}

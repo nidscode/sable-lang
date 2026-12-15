@@ -1,0 +1,37 @@
+fn map(xs: [int], f: fn(int) -> int) -> [int] {
+    var out: [int] = [];
+    for x in xs { push(out, f(x)); }
+    return out;
+}
+
+fn filter(xs: [int], keep: fn(int) -> bool) -> [int] {
+    var out: [int] = [];
+    for x in xs {
+        if keep(x) { push(out, x); }
+    }
+    return out;
+}
+
+fn reduce(xs: [int], init: int, f: fn(int, int) -> int) -> int {
+    var acc = init;
+    for x in xs { acc = f(acc, x); }
+    return acc;
+}
+
+fn compose(f: fn(int) -> int, g: fn(int) -> int) -> fn(int) -> int {
+    return fn(x: int) -> int { return g(f(x)); };
+}
+
+fn main() {
+    let nums = [1, 2, 3, 4, 5, 6];
+    print(map(nums, fn(x: int) -> int { return x * 2; }));         // expect: [2, 4, 6, 8, 10, 12]
+    print(filter(nums, fn(x: int) -> bool { return x % 2 == 0; })); // expect: [2, 4, 6]
+    print(reduce(nums, 0, fn(a: int, b: int) -> int { return a + b; })); // expect: 21
+    let incThenSquare = compose(fn(x: int) -> int { return x + 1; }, fn(x: int) -> int { return x * x; });
+    print(incThenSquare(4));                                       // expect: 25
+    let threshold = 3;
+    print(filter(nums, fn(x: int) -> bool { return x > threshold; })); // expect: [4, 5, 6]
+    print(map);                                                    // expect: <fn map>
+    let twice = fn(f: fn(int) -> int) -> fn(int) -> int { return compose(f, f); };
+    print(twice(twice(fn(x: int) -> int { return x + 3; }))(0));   // expect: 12
+}

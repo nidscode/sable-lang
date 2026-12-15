@@ -1,0 +1,16 @@
+struct Tree { kids: [Tree] }
+fn build(d: int) -> Tree {
+    if d == 0 { return Tree { kids: [] }; }
+    return Tree { kids: [build(d - 1), build(d - 1)] };
+}
+fn check(t: Tree) -> int {
+    var n = 1;
+    for k in t.kids { n += check(k); }
+    return n;
+}
+fn main() {
+    let longLived = build(12);
+    var total = 0;
+    for _ in 0..64 { total += check(build(10)); }
+    print(check(longLived), total);
+}

@@ -1,0 +1,16 @@
+let LIMIT = 10;
+fn helper() {}
+
+fn main() {
+    let x = 1;
+    x = 2;                  // error: declared with 'let'
+    LIMIT = 5;              // error: declared with 'let'
+    helper = main;          // error: cannot assign to function 'helper'
+    var y = 1;
+    y = "two";              // error: expected int, found string
+    let s = "abc";
+    s[0] = "z";             // error: strings are immutable
+    print(x, y, s);
+}
+
+fn param(n: int) { n = 3; } // error: cannot assign to parameter 'n'

@@ -1,0 +1,5 @@
+fn main() {
+    let xs = [1];
+    print(pop(xs));           // expect: 1
+    print(pop(xs));           // runtime error: pop from an empty array
+}

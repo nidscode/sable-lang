@@ -1,0 +1,66 @@
+// A quick tour of Sable. Run it with: node src/cli.ts run examples/tour.sb
+
+// Structs are nominal records, passed by reference.
+struct Point { x: float, y: float }
+
+// Top-level `let` is an immutable global, `var` a mutable one.
+let ORIGIN = Point { x: 0.0, y: 0.0 };
+var calls = 0;
+
+// Functions declare parameter and return types; locals are inferred.
+fn distance(a: Point, b: Point) -> float {
+    calls += 1;
+    let dx = a.x - b.x;
+    let dy = a.y - b.y;
+    return sqrt(dx * dx + dy * dy);
+}
+
+// Functions are values; `fn(int) -> int` is a function type.
+fn applyTwice(f: fn(int) -> int, x: int) -> int {
+    return f(f(x));
+}
+
+// Closures capture variables by reference.
+fn counter() -> fn() -> int {
+    var n = 0;
+    return fn() -> int { n += 1; return n; };
+}
+
+fn main() {
+    // ints are 32-bit and never mix with floats implicitly.
+    let n = 7;
+    let half = float(n) / 2.0;
+    print("n =", n, "half =", half, "n / 2 =", n / 2);
+
+    let p = Point { x: 3.0, y: 4.0 };
+    print(p, "is", distance(ORIGIN, p), "from the origin");
+
+    print(applyTwice(fn(x: int) -> int { return x * 3; }, 2));
+
+    let next = counter();
+    next();
+    next();
+    print("counter:", next());
+
+    // Arrays are growable and typed; an empty one needs an annotation.
+    var primes: [int] = [];
+    for candidate in 2..50 {
+        var isPrime = true;
+        for d in 2..candidate {
+            if d * d > candidate { break; }
+            if candidate % d == 0 { isPrime = false; break; }
+        }
+        if isPrime { push(primes, candidate); }
+    }
+    print("primes:", primes);
+
+    // Strings are immutable; index them, iterate them, slice them.
+    let word = "compiler";
+    var vowels = 0;
+    for c in word {
+        if c == "a" || c == "e" || c == "i" || c == "o" || c == "u" { vowels += 1; }
+    }
+    print(word, "has", vowels, "vowels; middle:", substr(word, 2, 6));
+
+    print("distance() was called", calls, "time(s)");
+}

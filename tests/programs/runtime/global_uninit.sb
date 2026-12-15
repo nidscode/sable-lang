@@ -1,0 +1,6 @@
+let a = readB();
+let b = 5;
+fn readB() -> int {
+    return b;                 // runtime error: global 'b' was used before it was initialized
+}
+fn main() { print(a); }

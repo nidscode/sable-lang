@@ -1,0 +1,16 @@
+fn noReturn(n: int) -> int {      // error: may finish without returning a value
+    if n > 0 { return 1; }
+}
+fn voidReturn() { return 5; }     // error: returns void
+fn missingValue() -> int { return; } // error: missing return value
+fn loopForever() -> int { while true { } }
+
+fn main() {
+    break;                         // error: 'break' outside of a loop
+    while true {
+        let f = fn() { continue; }; // error: 'continue' outside of a loop
+        f();
+        break;
+    }
+    print(loopForever());
+}

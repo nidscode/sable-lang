@@ -1,0 +1,21 @@
+let GREETING = "hello";
+var counter = 0;
+let squares = buildSquares(5);
+
+fn buildSquares(n: int) -> [int] {
+    var out: [int] = [];
+    for i in 0..n { push(out, i * i); }
+    return out;
+}
+
+fn bump() -> int {
+    counter += 1;
+    return counter;
+}
+
+fn main() {
+    print(GREETING, squares);          // expect: hello [0, 1, 4, 9, 16]
+    bump(); bump();
+    print(bump());                     // expect: 3
+    print(counter);                    // expect: 3
+}

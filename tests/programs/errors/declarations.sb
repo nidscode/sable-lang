@@ -1,0 +1,12 @@
+struct A { x: int }
+struct A { y: int }               // error: struct 'A' is already defined
+struct B { x: int, x: float }     // error: field 'x' is declared twice
+fn dup() {}
+fn dup() {}                       // error: 'dup' is already declared at top level
+fn len(x: int) -> int { return x; } // error: 'len' is a builtin function
+fn main() {
+    let v = 1;
+    let v = 2;                    // error: already declared in this scope
+    print(v);
+    prnt(len([1]));               // error: did you mean 'print'?
+}

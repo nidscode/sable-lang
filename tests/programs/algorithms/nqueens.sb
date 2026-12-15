@@ -1,0 +1,35 @@
+fn solve(n: int, row: int, cols: [bool], d1: [bool], d2: [bool]) -> int {
+    if row == n { return 1; }
+    var count = 0;
+    for c in 0..n {
+        if !cols[c] && !d1[row + c] && !d2[row - c + n - 1] {
+            cols[c] = true;
+            d1[row + c] = true;
+            d2[row - c + n - 1] = true;
+            count += solve(n, row + 1, cols, d1, d2);
+            cols[c] = false;
+            d1[row + c] = false;
+            d2[row - c + n - 1] = false;
+        }
+    }
+    return count;
+}
+
+fn filled(n: int) -> [bool] {
+    var out: [bool] = [];
+    for _ in 0..n { push(out, false); }
+    return out;
+}
+
+fn queens(n: int) -> int {
+    return solve(n, 0, filled(n), filled(2 * n), filled(2 * n));
+}
+
+fn main() {
+    for n in 4..=8 { print(n, queens(n)); }
+    // expect: 4 2
+    // expect: 5 10
+    // expect: 6 4
+    // expect: 7 40
+    // expect: 8 92
+}

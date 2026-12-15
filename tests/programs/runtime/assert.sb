@@ -1,0 +1,5 @@
+fn main() {
+    assert(1 + 1 == 2);
+    print("ok");              // expect: ok
+    assert(2 + 2 == 5, "math is broken"); // runtime error: assertion failed: math is broken
+}

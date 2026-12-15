@@ -1,0 +1,57 @@
+// A small inventory model: structs, arrays of structs, closures as strategies.
+struct Item { name: string, qty: int, price: float }
+struct Inventory { items: [Item], log: [string] }
+
+fn newInventory() -> Inventory {
+    return Inventory { items: [], log: [] };
+}
+
+fn find(inv: Inventory, name: string) -> int {
+    for i in 0..len(inv.items) {
+        if inv.items[i].name == name { return i; }
+    }
+    return -1;
+}
+
+fn stock(inv: Inventory, name: string, qty: int, price: float) {
+    let i = find(inv, name);
+    if i < 0 {
+        push(inv.items, Item { name, qty, price });
+    } else {
+        inv.items[i].qty += qty;
+        inv.items[i].price = price;
+    }
+    push(inv.log, "+" + str(qty) + " " + name);
+}
+
+fn sell(inv: Inventory, name: string, qty: int) -> bool {
+    let i = find(inv, name);
+    if i < 0 || inv.items[i].qty < qty {
+        push(inv.log, "FAILED sale of " + str(qty) + " " + name);
+        return false;
+    }
+    inv.items[i].qty -= qty;
+    push(inv.log, "-" + str(qty) + " " + name);
+    return true;
+}
+
+fn total(inv: Inventory, value: fn(Item) -> float) -> float {
+    var sum = 0.0;
+    for it in inv.items { sum += value(it); }
+    return sum;
+}
+
+fn main() {
+    let inv = newInventory();
+    stock(inv, "widget", 40, 2.5);
+    stock(inv, "gadget", 10, 12.0);
+    stock(inv, "widget", 10, 2.75);
+    sell(inv, "gadget", 3);
+    sell(inv, "doohickey", 1);
+    sell(inv, "widget", 60);
+
+    for it in inv.items { print(it); }
+    print("retail value:", total(inv, fn(it: Item) -> float { return float(it.qty) * it.price; }));
+    print("units:", total(inv, fn(it: Item) -> float { return float(it.qty); }));
+    print(join(inv.log, "; "));
+}

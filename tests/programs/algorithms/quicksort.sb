@@ -1,0 +1,47 @@
+fn swap(xs: [int], i: int, j: int) {
+    let t = xs[i];
+    xs[i] = xs[j];
+    xs[j] = t;
+}
+
+fn partition(xs: [int], lo: int, hi: int) -> int {
+    let pivot = xs[hi];
+    var i = lo;
+    for j in lo..hi {
+        if xs[j] < pivot {
+            swap(xs, i, j);
+            i += 1;
+        }
+    }
+    swap(xs, i, hi);
+    return i;
+}
+
+fn quicksort(xs: [int], lo: int, hi: int) {
+    if lo >= hi { return; }
+    let p = partition(xs, lo, hi);
+    quicksort(xs, lo, p - 1);
+    quicksort(xs, p + 1, hi);
+}
+
+fn isSorted(xs: [int]) -> bool {
+    for i in 1..len(xs) {
+        if xs[i - 1] > xs[i] { return false; }
+    }
+    return true;
+}
+
+fn main() {
+    let data = [38, 27, 43, 3, 9, 82, 10, 3, -5, 0];
+    quicksort(data, 0, len(data) - 1);
+    print(data);                    // expect: [-5, 0, 3, 3, 9, 10, 27, 38, 43, 82]
+
+    var seed = 12345;
+    let big: [int] = [];
+    for _ in 0..2000 {
+        seed = seed * 1103515245 + 12345;   // wraps at 32 bits
+        push(big, (seed / 65536) % 1000);
+    }
+    quicksort(big, 0, len(big) - 1);
+    print(isSorted(big), len(big)); // expect: true 2000
+}

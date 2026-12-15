@@ -1,0 +1,70 @@
+fn classify(n: int) -> string {
+    if n < 0 {
+        return "negative";
+    } else if n == 0 {
+        return "zero";
+    } else if n < 10 {
+        return "small";
+    }
+    return "large";
+}
+
+fn sign(n: int) -> int {
+    if n > 0 { return 1; } else if n < 0 { return -1; } else { return 0; }
+}
+
+fn firstSquareAbove(limit: int) -> int {
+    var i = 0;
+    while true {
+        if i * i > limit { return i; }
+        i += 1;
+    }
+}
+
+fn main() {
+    print(classify(-5), classify(0), classify(7), classify(100)); // expect: negative zero small large
+    print(sign(-3), sign(0), sign(8));  // expect: -1 0 1
+    print(firstSquareAbove(50));        // expect: 8
+
+    var i = 0;
+    var evens = 0;
+    while true {
+        i += 1;
+        if i > 10 { break; }
+        if i % 2 == 1 { continue; }
+        evens += i;
+    }
+    print(evens);                       // expect: 30
+
+    var total = 0;
+    for k in 1..=100 { total += k; }
+    print(total);                       // expect: 5050
+
+    var pairs = 0;
+    for a in 0..10 {
+        for b in 0..10 {
+            if b > a { break; }
+            if (a + b) % 3 != 0 { continue; }
+            pairs += 1;
+        }
+    }
+    print(pairs);                       // expect: 19
+
+    for _ in 0..0 { print("never"); }
+    for _ in 5..3 { print("never"); }
+    print(true && false || true, !(1 < 2)); // expect: true false
+
+    // && and || short-circuit.
+    let xs: [int] = [];
+    print(len(xs) > 0 && xs[0] == 1);   // expect: false
+    print(len(xs) == 0 || xs[0] == 1);  // expect: true
+
+    {
+        let shadow = 1;
+        {
+            let shadow = 2;
+            print(shadow);              // expect: 2
+        }
+        print(shadow);                  // expect: 1
+    }
+}

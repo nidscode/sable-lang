@@ -1,0 +1,39 @@
+struct Vec2 { x: float, y: float }
+struct Particle { name: string, pos: Vec2, vel: Vec2, tags: [string] }
+struct Empty {}
+
+fn add(a: Vec2, b: Vec2) -> Vec2 {
+    return Vec2 { x: a.x + b.x, y: a.y + b.y };
+}
+
+fn step(p: Particle, dt: float) {
+    p.pos = add(p.pos, Vec2 { x: p.vel.x * dt, y: p.vel.y * dt });
+}
+
+fn main() {
+    let v = Vec2 { x: 1.0, y: 2.0 };
+    print(v);                         // expect: Vec2 { x: 1.0, y: 2.0 }
+    let x = 3.0;
+    let y = 4.0;
+    let w = Vec2 { y, x };
+    print(w.x, w.y);                  // expect: 3.0 4.0
+    print(add(v, w));                 // expect: Vec2 { x: 4.0, y: 6.0 }
+
+    let p = Particle { name: "dust", pos: v, vel: Vec2 { x: 0.5, y: -1.0 }, tags: ["light"] };
+    step(p, 2.0);
+    step(p, 2.0);
+    print(p.pos);                     // expect: Vec2 { x: 3.0, y: -2.0 }
+    push(p.tags, "fast");
+    print(p);                         // expect: Particle { name: "dust", pos: Vec2 { x: 3.0, y: -2.0 }, vel: Vec2 { x: 0.5, y: -1.0 }, tags: ["light", "fast"] }
+
+    p.vel.x += 1.5;
+    print(p.vel.x);                   // expect: 2.0
+
+    // Structs are references.
+    let alias = p;
+    alias.name = "spark";
+    print(p.name);                    // expect: spark
+    print(alias == p);                // expect: true
+    print(Vec2 { x: 1.0, y: 2.0 } == v); // expect: false
+    print(Empty {});                  // expect: Empty {}
+}

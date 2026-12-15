@@ -1,0 +1,10 @@
+fn main() {
+    var words: [string] = [];
+    for i in 0..20000 { push(words, "w" + str(i % 97)); }
+    let text = join(words, " ");
+    var counts = 0;
+    for w in split(text, " ") {
+        if w == "w42" { counts += 1; }
+    }
+    print(len(text), counts);
+}

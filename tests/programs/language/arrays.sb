@@ -1,0 +1,40 @@
+fn sum(xs: [int]) -> int {
+    var total = 0;
+    for x in xs { total += x; }
+    return total;
+}
+
+fn main() {
+    let xs = [3, 1, 4, 1, 5];
+    print(xs, len(xs));               // expect: [3, 1, 4, 1, 5] 5
+    push(xs, 9);
+    print(xs[5], sum(xs));            // expect: 9 23
+    print(pop(xs), len(xs));          // expect: 9 5
+    xs[0] = 10;
+    xs[1] += 5;
+    print(xs);                        // expect: [10, 6, 4, 1, 5]
+
+    var grid: [[int]] = [];
+    for r in 0..3 {
+        var row: [int] = [];
+        for c in 0..3 { push(row, r * 3 + c); }
+        push(grid, row);
+    }
+    print(grid);                      // expect: [[0, 1, 2], [3, 4, 5], [6, 7, 8]]
+    grid[1][1] = -1;
+    print(grid[1]);                   // expect: [3, -1, 5]
+    push(grid, []);
+    print(len(grid), grid[3]);        // expect: 4 []
+
+    let words = split("the quick brown fox", " ");
+    print(words);                     // expect: ["the", "quick", "brown", "fox"]
+    print(join(words, "-"));          // expect: the-quick-brown-fox
+    let empty: [float] = [];
+    print(empty, len(empty));         // expect: [] 0
+
+    // Arrays are references.
+    let same = xs;
+    push(same, 7);
+    print(len(xs));                   // expect: 6
+    print([1.0, 2.5], [true, false]); // expect: [1.0, 2.5] [true, false]
+}
